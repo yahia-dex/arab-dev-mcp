@@ -23,6 +23,12 @@ test("shuffling remaps the answer index so the key stays correct", () => {
   assert.deepEqual([...options].sort(), [...originalOptions].sort());
   assert.equal(typeof result.optionsShuffled, "number");
   assert.equal(result.order.length, BANK.length);
+  assert.deepEqual(
+    result.order.map((index) => BANK[index].id),
+    result.questions.map((q) => q.id),
+    "order maps each variant position back to the original question index",
+  );
+  assert.deepEqual([...result.order].sort((a, b) => a - b), BANK.map((_, index) => index));
 
   const again = shuffleQuiz(BANK, { seed: "variant-a" });
   assert.deepEqual(again.questions.map((q) => q.id), result.questions.map((q) => q.id));
@@ -30,6 +36,7 @@ test("shuffling remaps the answer index so the key stays correct", () => {
 
   const untouched = shuffleQuiz(BANK, { seed: "variant-a", shuffleQuestions: false, shuffleOptions: false });
   assert.deepEqual(untouched.questions.map((q) => q.id), BANK.map((q) => q.id));
+  assert.deepEqual(untouched.order, BANK.map((_, index) => index));
   assert.equal(untouched.optionsShuffled, 0);
   assert.throws(() => shuffleQuiz("not an array"), /must be an array/);
 });

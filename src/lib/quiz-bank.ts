@@ -46,8 +46,11 @@ export function shuffleQuiz(input: unknown, options: { seed?: string | number; s
   const questions = asQuestions(input);
   const seed = String(options.seed ?? Date.now());
   const random = seededRandom(seed);
-  const order = questions.map((_, index) => index);
-  const ordered = options.shuffleQuestions === false ? questions : shuffleSeeded(questions, random);
+  const order =
+    options.shuffleQuestions === false
+      ? questions.map((_, index) => index)
+      : shuffleSeeded(questions.map((_, index) => index), random);
+  const ordered = order.map((index) => questions[index]);
   let optionsShuffled = 0;
 
   const out = ordered.map((question) => {
