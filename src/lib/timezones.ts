@@ -78,7 +78,6 @@ export function convertTime(input: string, options: { from?: string; to: string 
   if (Number.isNaN(ts)) throw new Error(`invalid date "${input}"`);
 
   const view = (zone: string): ZoneView => {
-    const p = parts(ts, zone);
     return {
       zone,
       local: formatZoned(ts, zone),

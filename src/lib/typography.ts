@@ -5,7 +5,6 @@
 import { seededRandom, intSeeded } from "./random.js";
 
 const AR_LETTER = /[\u0621-\u064A\u066E-\u06D3]/;
-const AR_LETTER_G = /[\u0621-\u064A\u066E-\u06D3]/g;
 
 /** Arabic letters that do not connect to the letter that follows them. */
 const NON_CONNECTING = new Set([..."اأإآٱدذرزوؤةىء"]);

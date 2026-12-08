@@ -1,4 +1,4 @@
-import { bumpSemver, compareSemver, inspectSemver, parseSemver, satisfiesSemver } from "../lib/semver.js";
+import { bumpSemver, compareSemver, inspectSemver, satisfiesSemver } from "../lib/semver.js";
 import { parseDotenv, stringifyDotenv } from "../lib/env-parse.js";
 import { markdownTable } from "../lib/markdown.js";
 import { flattenJson, getJsonPath, unflattenJson } from "../lib/json-path.js";
@@ -6,7 +6,7 @@ import { buildUrl, editUrlParams, parseUrl, resolveUrl } from "../lib/urls.js";
 import { convertBase, convertCase, formatBytes, parseBytes, renderTemplate } from "../lib/dev-strings.js";
 import { convertTime } from "../lib/timezones.js";
 import { estimateTokens } from "../lib/tokens.js";
-import { boolArg, numArg, objArg, optStr, reqStr, strArray, type ToolDef } from "../lib/tools.js";
+import { numArg, objArg, optStr, reqStr, strArray, type ToolDef } from "../lib/tools.js";
 
 function asJson(value: unknown): unknown {
   if (typeof value !== "string") return value;

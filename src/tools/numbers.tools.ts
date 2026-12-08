@@ -1,5 +1,5 @@
 import { amountToArabicWords, integerToArabicWords } from "../lib/numbers-ar.js";
-import { boolArg, numArg, optStr, reqStr, type ToolDef } from "../lib/tools.js";
+import { boolArg, numArg, optStr, type ToolDef } from "../lib/tools.js";
 
 export const numberTools: ToolDef[] = [
   {
