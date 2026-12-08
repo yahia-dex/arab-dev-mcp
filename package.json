@@ -1,0 +1,47 @@
+{
+  "name": "arab-dev-mcp",
+  "version": "0.1.0",
+  "description": "Arabic and Egyptian developer tools, as an installable library and as an MCP server: Arabic text cleanup, EGP money, Hijri dates, Egyptian phones and national IDs, exam-question validation, dev utilities.",
+  "license": "MIT",
+  "author": "Yahia Reda",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "sideEffects": false,
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
+    },
+    "./server": {
+      "types": "./dist/src/server.d.ts",
+      "import": "./dist/src/server.js",
+      "default": "./dist/src/server.js"
+    },
+    "./api": {
+      "types": "./dist/src/api.d.ts",
+      "import": "./dist/src/api.js",
+      "default": "./dist/src/api.js"
+    },
+    "./lib/*": {
+      "types": "./dist/src/lib/*.d.ts",
+      "import": "./dist/src/lib/*.js",
+      "default": "./dist/src/lib/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": { "arab-dev-mcp": "./dist/src/cli.js" },
+  "files": ["dist/src", "README.md", "CHANGELOG.md", "LICENSE"],
+  "repository": { "type": "git", "url": "git+https://github.com/yahia-dex/arab-dev-mcp.git" },
+  "keywords": ["mcp", "model-context-protocol", "arabic", "egypt", "rtl", "i18n", "hijri", "egp", "llm-tools"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "demo": "node scripts/demo.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2" },
+  "devDependencies": { "@types/node": "^22.18.0", "typescript": "^5.9.0" }
+}
