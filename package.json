@@ -38,6 +38,7 @@
   "keywords": ["mcp", "model-context-protocol", "arabic", "egypt", "rtl", "i18n", "hijri", "coptic", "egp", "vat", "kashida", "typography", "exam-bank", "llm-tools"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
     "test": "npm run build && node --test dist/test/*.test.js",
     "demo": "node scripts/demo.mjs",
     "prepack": "npm run build"
