@@ -47,6 +47,12 @@ test("pdf cleanup joins broken lines and drops page numbers", () => {
   assert.equal(stats.pageNumbersRemoved, 1);
 });
 
+test("pdf cleanup drops page numbers written in Arabic-Indic digits", () => {
+  const { text, stats } = cleanPdfText("نص أول\n١٢\nنص تاني\nصفحة ١٣", { joinLines: false });
+  assert.equal(text, "نص أول\nنص تاني");
+  assert.equal(stats.pageNumbersRemoved, 2);
+});
+
 test("pdf cleanup fixes mirrored brackets in Arabic lines", () => {
   const { text, stats } = cleanPdfText("نص عربي )قوس( غلط");
   assert.equal(text, "نص عربي (قوس) غلط");

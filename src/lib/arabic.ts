@@ -185,7 +185,7 @@ export interface PdfCleanResult {
 
 const SENTENCE_END = /[.!?؟؛:…]["'»”’)\]]?\s*$/;
 const LIST_START = /^\s*(?:[-•*–—]|\(?\d{1,3}[.)\-]|[أ-ي]\s*[)\-]|#|\||>)/;
-const PAGE_NUMBER_LINE = /^\s*(?:صفحة|page|p\.)?\s*[-–—]?\s*\d{1,4}\s*[-–—]?\s*$/i;
+const PAGE_NUMBER_LINE = /^\s*(?:صفحة|page|p\.)?\s*[-–—]?\s*[0-9\u0660-\u0669\u06F0-\u06F9]{1,4}\s*[-–—]?\s*$/i;
 
 /** Clean up text extracted from a PDF: joins broken lines, drops page numbers, fixes mirrored brackets. */
 export function cleanPdfText(
