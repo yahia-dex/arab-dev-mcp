@@ -9,9 +9,9 @@ import { ALL_TOOLS, findTool } from "./tools/index.js";
 import { validateArguments } from "./lib/validate.js";
 
 export const SERVER_NAME = "arab-dev-mcp";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 export const SERVER_INSTRUCTIONS =
-  "Arabic and Egyptian developer tools: Arabic text cleanup and slugs, EGP money, Hijri dates, Egyptian phones and national IDs, exam-question validation, plus general dev utilities.";
+  "Arabic and Egyptian developer tools: Arabic text cleanup, RTL typography (wrapping, kashida, bidi isolates), slugs and deduplication, EGP money and VAT, Hijri and Coptic dates, Egyptian phones, national IDs, governorates and landline codes, exam-bank operations, plus general dev utilities.";
 
 export function createServer(): Server {
   const server = new Server(

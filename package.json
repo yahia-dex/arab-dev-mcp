@@ -1,7 +1,7 @@
 {
   "name": "arab-dev-mcp",
-  "version": "0.1.0",
-  "description": "Arabic and Egyptian developer tools, as an installable library and as an MCP server: Arabic text cleanup, EGP money, Hijri dates, Egyptian phones and national IDs, exam-question validation, dev utilities.",
+  "version": "0.2.0",
+  "description": "Arabic and Egyptian developer tools, as an installable library and as an MCP server: Arabic text cleanup and RTL typography, EGP money and VAT, Hijri and Coptic dates, Egyptian phones, national IDs, governorates and landline codes, exam-bank operations, dev utilities.",
   "license": "MIT",
   "author": "Yahia Reda",
   "type": "module",
@@ -35,7 +35,7 @@
   "bin": { "arab-dev-mcp": "./dist/src/cli.js" },
   "files": ["dist/src", "README.md", "CHANGELOG.md", "LICENSE"],
   "repository": { "type": "git", "url": "git+https://github.com/yahia-dex/arab-dev-mcp.git" },
-  "keywords": ["mcp", "model-context-protocol", "arabic", "egypt", "rtl", "i18n", "hijri", "egp", "llm-tools"],
+  "keywords": ["mcp", "model-context-protocol", "arabic", "egypt", "rtl", "i18n", "hijri", "coptic", "egp", "vat", "kashida", "typography", "exam-bank", "llm-tools"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/test/*.test.js",

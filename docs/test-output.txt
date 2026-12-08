@@ -2,316 +2,568 @@ TAP version 13
 # Subtest: the library lists the same tools the server advertises
 ok 1 - the library lists the same tools the server advertises
   ---
-  duration_ms: 1.024997
+  duration_ms: 0.715838
+  type: 'test'
+  ...
+# Subtest: every tool has a title, a real description and a coherent schema
+ok 2 - every tool has a title, a real description and a coherent schema
+  ---
+  duration_ms: 0.324535
   type: 'test'
   ...
 # Subtest: runTool returns a typed result without the protocol
-ok 2 - runTool returns a typed result without the protocol
+ok 3 - runTool returns a typed result without the protocol
   ---
-  duration_ms: 0.992307
+  duration_ms: 0.472566
   type: 'test'
   ...
 # Subtest: runTool reports bad arguments and unknown tools instead of throwing
-ok 3 - runTool reports bad arguments and unknown tools instead of throwing
+ok 4 - runTool reports bad arguments and unknown tools instead of throwing
   ---
-  duration_ms: 0.291258
+  duration_ms: 0.201981
   type: 'test'
   ...
 # Subtest: runToolOrThrow throws on failure and returns the value on success
-ok 4 - runToolOrThrow throws on failure and returns the value on success
+ok 5 - runToolOrThrow throws on failure and returns the value on success
   ---
-  duration_ms: 1.049796
+  duration_ms: 0.716049
   type: 'test'
   ...
 # Subtest: digit conversion both ways
-ok 5 - digit conversion both ways
+ok 6 - digit conversion both ways
   ---
-  duration_ms: 2.263428
+  duration_ms: 1.654927
   type: 'test'
   ...
 # Subtest: normalize removes harakat and unifies alef/ya
-ok 6 - normalize removes harakat and unifies alef/ya
+ok 7 - normalize removes harakat and unifies alef/ya
   ---
-  duration_ms: 0.524207
+  duration_ms: 0.370911
   type: 'test'
   ...
 # Subtest: slugify transliterates Arabic to a URL-safe slug
-ok 7 - slugify transliterates Arabic to a URL-safe slug
+ok 8 - slugify transliterates Arabic to a URL-safe slug
   ---
-  duration_ms: 0.704375
+  duration_ms: 0.527515
   type: 'test'
   ...
 # Subtest: pdf cleanup joins broken lines and drops page numbers
-ok 8 - pdf cleanup joins broken lines and drops page numbers
+ok 9 - pdf cleanup joins broken lines and drops page numbers
   ---
-  duration_ms: 0.718144
+  duration_ms: 0.559356
   type: 'test'
   ...
 # Subtest: pdf cleanup fixes mirrored brackets in Arabic lines
-ok 9 - pdf cleanup fixes mirrored brackets in Arabic lines
+ok 10 - pdf cleanup fixes mirrored brackets in Arabic lines
   ---
-  duration_ms: 0.347739
+  duration_ms: 0.217697
   type: 'test'
   ...
 # Subtest: bidi inspection finds invisible controls
-ok 10 - bidi inspection finds invisible controls
+ok 11 - bidi inspection finds invisible controls
   ---
-  duration_ms: 0.309765
+  duration_ms: 0.221994
   type: 'test'
   ...
 # Subtest: text stats count words and Arabic ratio
-ok 11 - text stats count words and Arabic ratio
+ok 12 - text stats count words and Arabic ratio
   ---
-  duration_ms: 9.45821
+  duration_ms: 6.960845
   type: 'test'
   ...
 # Subtest: search key folds hamza and diacritics
-ok 12 - search key folds hamza and diacritics
+ok 13 - search key folds hamza and diacritics
   ---
-  duration_ms: 1.382137
+  duration_ms: 0.960456
   type: 'test'
   ...
 # Subtest: Arabic collation sorts by letter, not code point
-ok 13 - Arabic collation sorts by letter, not code point
+ok 14 - Arabic collation sorts by letter, not code point
   ---
-  duration_ms: 1.233991
+  duration_ms: 0.853075
   type: 'test'
   ...
 # Subtest: hasArabic detects Arabic letters
-ok 14 - hasArabic detects Arabic letters
+ok 15 - hasArabic detects Arabic letters
   ---
-  duration_ms: 0.391481
+  duration_ms: 0.262669
   type: 'test'
   ...
 # Subtest: gregorian to hijri
-ok 15 - gregorian to hijri
+ok 16 - gregorian to hijri
   ---
-  duration_ms: 19.225661
+  duration_ms: 10.811267
   type: 'test'
   ...
 # Subtest: hijri to gregorian
-ok 16 - hijri to gregorian
+ok 17 - hijri to gregorian
   ---
-  duration_ms: 4.173508
+  duration_ms: 2.693222
   type: 'test'
   ...
 # Subtest: round trip over many dates
-ok 17 - round trip over many dates
+ok 18 - round trip over many dates
   ---
-  duration_ms: 11.765635
+  duration_ms: 4.669262
   type: 'test'
   ...
 # Subtest: hijri display string uses Arabic digits
-ok 18 - hijri display string uses Arabic digits
+ok 19 - hijri display string uses Arabic digits
   ---
-  duration_ms: 1.255422
+  duration_ms: 0.200315
   type: 'test'
   ...
 # Subtest: Egyptian date formatting
-ok 19 - Egyptian date formatting
+ok 20 - Egyptian date formatting
   ---
-  duration_ms: 1.287279
+  duration_ms: 0.696682
   type: 'test'
   ...
 # Subtest: relative Arabic time
-ok 20 - relative Arabic time
+ok 21 - relative Arabic time
   ---
-  duration_ms: 0.37658
+  duration_ms: 0.266952
+  type: 'test'
+  ...
+# Subtest: semantic versions parse, compare and bump
+ok 22 - semantic versions parse, compare and bump
+  ---
+  duration_ms: 1.518283
+  type: 'test'
+  ...
+# Subtest: version ranges follow caret, tilde, comparator, wildcard and union rules
+ok 23 - version ranges follow caret, tilde, comparator, wildcard and union rules
+  ---
+  duration_ms: 0.78642
+  type: 'test'
+  ...
+# Subtest: .env parsing handles quotes, export, escapes and reports problems
+ok 24 - .env parsing handles quotes, export, escapes and reports problems
+  ---
+  duration_ms: 0.63558
+  type: 'test'
+  ...
+# Subtest: Markdown tables align numeric columns and escape pipes
+ok 25 - Markdown tables align numeric columns and escape pipes
+  ---
+  duration_ms: 0.735253
+  type: 'test'
+  ...
+# Subtest: JSON paths read values and flatten/unflatten round-trips
+ok 26 - JSON paths read values and flatten/unflatten round-trips
+  ---
+  duration_ms: 0.979794
+  type: 'test'
+  ...
+# Subtest: URLs parse, build, edit and resolve
+ok 27 - URLs parse, build, edit and resolve
+  ---
+  duration_ms: 0.691136
+  type: 'test'
+  ...
+# Subtest: identifier casing converts between the common styles
+ok 28 - identifier casing converts between the common styles
+  ---
+  duration_ms: 1.9996
+  type: 'test'
+  ...
+# Subtest: byte sizes format and parse
+ok 29 - byte sizes format and parse
+  ---
+  duration_ms: 0.379155
+  type: 'test'
+  ...
+# Subtest: timezone conversion shows both sides and the offset gap
+ok 30 - timezone conversion shows both sides and the offset gap
+  ---
+  duration_ms: 12.077289
+  type: 'test'
+  ...
+# Subtest: templates fill placeholders and report what is missing
+ok 31 - templates fill placeholders and report what is missing
+  ---
+  duration_ms: 0.591932
+  type: 'test'
+  ...
+# Subtest: number bases convert without losing precision
+ok 32 - number bases convert without losing precision
+  ---
+  duration_ms: 0.395999
+  type: 'test'
+  ...
+# Subtest: token estimates charge Arabic more than Latin
+ok 33 - token estimates charge Arabic more than Latin
+  ---
+  duration_ms: 0.270798
   type: 'test'
   ...
 # Subtest: uuid v7 is version 7 and time ordered
-ok 21 - uuid v7 is version 7 and time ordered
+ok 34 - uuid v7 is version 7 and time ordered
   ---
-  duration_ms: 1.868253
+  duration_ms: 0.956062
   type: 'test'
   ...
 # Subtest: ulid and nanoid shapes
-ok 22 - ulid and nanoid shapes
+ok 35 - ulid and nanoid shapes
   ---
-  duration_ms: 2.846997
+  duration_ms: 1.550989
   type: 'test'
   ...
 # Subtest: id_generate applies prefixes and counts
-ok 23 - id_generate applies prefixes and counts
+ok 36 - id_generate applies prefixes and counts
   ---
-  duration_ms: 1.458541
+  duration_ms: 0.461775
   type: 'test'
   ...
 # Subtest: hashing matches known digests
-ok 24 - hashing matches known digests
+ok 37 - hashing matches known digests
   ---
-  duration_ms: 0.96109
+  duration_ms: 0.51579
   type: 'test'
   ...
 # Subtest: base64 round trips Arabic text
-ok 25 - base64 round trips Arabic text
+ok 38 - base64 round trips Arabic text
   ---
-  duration_ms: 0.445227
+  duration_ms: 0.247292
   type: 'test'
   ...
 # Subtest: JSON validate reports line and column
-ok 26 - JSON validate reports line and column
+ok 39 - JSON validate reports line and column
   ---
-  duration_ms: 0.41903
+  duration_ms: 0.244455
   type: 'test'
   ...
 # Subtest: JSON diff reports paths
-ok 27 - JSON diff reports paths
+ok 40 - JSON diff reports paths
   ---
-  duration_ms: 0.965646
+  duration_ms: 0.55739
   type: 'test'
   ...
 # Subtest: cron parsing and next runs in Cairo
-ok 28 - cron parsing and next runs in Cairo
+ok 41 - cron parsing and next runs in Cairo
   ---
-  duration_ms: 35.816664
+  duration_ms: 15.941517
   type: 'test'
   ...
 # Subtest: regex test returns groups and replacements
-ok 29 - regex test returns groups and replacements
+ok 42 - regex test returns groups and replacements
   ---
-  duration_ms: 0.81246
+  duration_ms: 0.475484
   type: 'test'
   ...
 # Subtest: line diff counts adds and removes
-ok 30 - line diff counts adds and removes
+ok 43 - line diff counts adds and removes
   ---
-  duration_ms: 0.802688
+  duration_ms: 0.405252
   type: 'test'
   ...
 # Subtest: CSV parses quotes and round trips
-ok 31 - CSV parses quotes and round trips
+ok 44 - CSV parses quotes and round trips
   ---
-  duration_ms: 1.331592
+  duration_ms: 0.474746
   type: 'test'
   ...
 # Subtest: color conversion and contrast
-ok 32 - color conversion and contrast
+ok 45 - color conversion and contrast
   ---
-  duration_ms: 1.698412
+  duration_ms: 0.571696
   type: 'test'
   ...
 # Subtest: duration parsing
-ok 33 - duration parsing
+ok 46 - duration parsing
   ---
-  duration_ms: 2.858018
+  duration_ms: 0.918634
   type: 'test'
   ...
 # Subtest: secret scan finds credentials and redacts them
-ok 34 - secret scan finds credentials and redacts them
+ok 47 - secret scan finds credentials and redacts them
   ---
-  duration_ms: 0.906987
+  duration_ms: 0.605273
   type: 'test'
   ...
 # Subtest: JWT decoding reads claims without verifying
-ok 35 - JWT decoding reads claims without verifying
+ok 48 - JWT decoding reads claims without verifying
   ---
-  duration_ms: 0.552374
+  duration_ms: 0.291714
+  type: 'test'
+  ...
+# Subtest: governorates resolve by code, Arabic name, English name, capital and ISO code
+ok 49 - governorates resolve by code, Arabic name, English name, capital and ISO code
+  ---
+  duration_ms: 3.90033
+  type: 'test'
+  ...
+# Subtest: landline area codes resolve by code and by city
+ok 50 - landline area codes resolve by code and by city
+  ---
+  duration_ms: 0.491608
+  type: 'test'
+  ...
+# Subtest: landline numbers split into area code, city and subscriber
+ok 51 - landline numbers split into area code, city and subscriber
+  ---
+  duration_ms: 0.734564
+  type: 'test'
+  ...
+# Subtest: cash breaks into Egyptian banknotes and coins
+ok 52 - cash breaks into Egyptian banknotes and coins
+  ---
+  duration_ms: 0.284447
+  type: 'test'
+  ...
+# Subtest: VAT adds and extracts at the standard rate
+ok 53 - VAT adds and extracts at the standard rate
+  ---
+  duration_ms: 0.445425
+  type: 'test'
+  ...
+# Subtest: working days skip the Friday and Saturday weekend and any holidays
+ok 54 - working days skip the Friday and Saturday weekend and any holidays
+  ---
+  duration_ms: 0.736289
+  type: 'test'
+  ...
+# Subtest: national ID fixtures validate and keep the fields they were built from
+ok 55 - national ID fixtures validate and keep the fields they were built from
+  ---
+  duration_ms: 0.505317
+  type: 'test'
+  ...
+# Subtest: Coptic dates convert both ways and agree with the known New Year and Christmas
+ok 56 - Coptic dates convert both ways and agree with the known New Year and Christmas
+  ---
+  duration_ms: 0.281869
+  type: 'test'
+  ...
+# Subtest: Egyptian DST is reported with the next clock change
+ok 57 - Egyptian DST is reported with the next clock change
+  ---
+  duration_ms: 21.818619
   type: 'test'
   ...
 # Subtest: integer to Arabic words
-ok 36 - integer to Arabic words
+ok 58 - integer to Arabic words
   ---
-  duration_ms: 2.642889
+  duration_ms: 1.591275
   type: 'test'
   ...
 # Subtest: money words follow Egyptian invoice style
-ok 37 - money words follow Egyptian invoice style
+ok 59 - money words follow Egyptian invoice style
   ---
-  duration_ms: 0.433169
+  duration_ms: 0.273034
   type: 'test'
   ...
 # Subtest: EGP formatting
-ok 38 - EGP formatting
+ok 60 - EGP formatting
   ---
-  duration_ms: 0.506351
+  duration_ms: 0.317884
   type: 'test'
   ...
 # Subtest: EGP parsing handles Arabic separators, code style and negatives
-ok 39 - EGP parsing handles Arabic separators, code style and negatives
+ok 61 - EGP parsing handles Arabic separators, code style and negatives
   ---
-  duration_ms: 1.048384
+  duration_ms: 0.695884
   type: 'test'
   ...
 # Subtest: Egyptian mobile numbers normalize to E.164 with the right operator
-ok 40 - Egyptian mobile numbers normalize to E.164 with the right operator
+ok 62 - Egyptian mobile numbers normalize to E.164 with the right operator
   ---
-  duration_ms: 2.417355
+  duration_ms: 0.949557
   type: 'test'
   ...
 # Subtest: bad Egyptian numbers are rejected with a reason
-ok 41 - bad Egyptian numbers are rejected with a reason
+ok 63 - bad Egyptian numbers are rejected with a reason
   ---
-  duration_ms: 0.356129
+  duration_ms: 0.243655
   type: 'test'
   ...
 # Subtest: landlines are recognized
-ok 42 - landlines are recognized
+ok 64 - landlines are recognized
   ---
-  duration_ms: 0.321883
+  duration_ms: 0.156277
   type: 'test'
   ...
 # Subtest: national ID decodes birth date, gender and governorate
-ok 43 - national ID decodes birth date, gender and governorate
+ok 65 - national ID decodes birth date, gender and governorate
   ---
-  duration_ms: 0.602526
+  duration_ms: 0.460821
   type: 'test'
   ...
 # Subtest: national ID rejects impossible parts
-ok 44 - national ID rejects impossible parts
+ok 66 - national ID rejects impossible parts
   ---
-  duration_ms: 0.288891
+  duration_ms: 0.188193
   type: 'test'
   ...
 # Subtest: valid question passes with no errors
-ok 45 - valid question passes with no errors
+ok 67 - valid question passes with no errors
   ---
-  duration_ms: 0.534889
+  duration_ms: 0.350551
   type: 'test'
   ...
 # Subtest: question validation catches real mistakes with paths
-ok 46 - question validation catches real mistakes with paths
+ok 68 - question validation catches real mistakes with paths
   ---
-  duration_ms: 0.308467
+  duration_ms: 0.156019
   type: 'test'
   ...
 # Subtest: exam text parses into structured questions
-ok 47 - exam text parses into structured questions
+ok 69 - exam text parses into structured questions
   ---
-  duration_ms: 1.145429
+  duration_ms: 0.76905
   type: 'test'
   ...
-# arab-dev-mcp 0.1.0 ready: 31 tools on stdio
-# Subtest: server lists every tool with a schema and a description
-ok 48 - server lists every tool with a schema and a description
+# Subtest: shuffling remaps the answer index so the key stays correct
+ok 70 - shuffling remaps the answer index so the key stays correct
   ---
-  duration_ms: 313.776781
+  duration_ms: 1.55434
+  type: 'test'
+  ...
+# Subtest: grading accepts indexes, letters, Arabic true/false and folded short answers
+ok 71 - grading accepts indexes, letters, Arabic true/false and folded short answers
+  ---
+  duration_ms: 1.686748
+  type: 'test'
+  ...
+# Subtest: bank statistics surface duplicates, gaps and answer-position bias
+ok 72 - bank statistics surface duplicates, gaps and answer-position bias
+  ---
+  duration_ms: 0.426525
+  type: 'test'
+  ...
+# Subtest: Markdown and GIFT exports keep the paper and the key in step
+ok 73 - Markdown and GIFT exports keep the paper and the key in step
+  ---
+  duration_ms: 0.375917
+  type: 'test'
+  ...
+# Subtest: sampling is seeded, stratified and capped at the bank size
+ok 74 - sampling is seeded, stratified and capped at the bank size
+  ---
+  duration_ms: 0.45137
+  type: 'test'
+  ...
+# Subtest: percentages map to the Egyptian grade bands
+ok 75 - percentages map to the Egyptian grade bands
+  ---
+  duration_ms: 0.240644
+  type: 'test'
+  ...
+# arab-dev-mcp 0.2.0 ready: 72 tools on stdio
+# Subtest: server lists every tool with a schema and a description
+ok 76 - server lists every tool with a schema and a description
+  ---
+  duration_ms: 171.000042
   type: 'test'
   ...
 # Subtest: a real tool call returns a real result
-ok 49 - a real tool call returns a real result
+ok 77 - a real tool call returns a real result
   ---
-  duration_ms: 11.087736
+  duration_ms: 4.425555
+  type: 'test'
+  ...
+# Subtest: a tool added in 0.2.0 answers over the protocol
+ok 78 - a tool added in 0.2.0 answers over the protocol
+  ---
+  duration_ms: 1.509014
   type: 'test'
   ...
 # Subtest: bad arguments are rejected with a clear message
-ok 50 - bad arguments are rejected with a clear message
+ok 79 - bad arguments are rejected with a clear message
   ---
-  duration_ms: 4.073698
+  duration_ms: 1.905007
   type: 'test'
   ...
 # Subtest: unknown tools are reported, not crashed on
-ok 51 - unknown tools are reported, not crashed on
+ok 80 - unknown tools are reported, not crashed on
   ---
-  duration_ms: 5.797918
+  duration_ms: 1.875766
   type: 'test'
   ...
-1..51
-# tests 51
+# Subtest: wrapping keeps every word, respects the width and rejoins to the original
+ok 81 - wrapping keeps every word, respects the width and rejoins to the original
+  ---
+  duration_ms: 0.922013
+  type: 'test'
+  ...
+# Subtest: wrapping keeps trailing Arabic punctuation with its word and splits over-long words
+ok 82 - wrapping keeps trailing Arabic punctuation with its word and splits over-long words
+  ---
+  duration_ms: 0.693851
+  type: 'test'
+  ...
+# Subtest: kashida justification reaches the target without stretching non-connecting letters
+ok 83 - kashida justification reaches the target without stretching non-connecting letters
+  ---
+  duration_ms: 0.38832
+  type: 'test'
+  ...
+# Subtest: truncation cuts on a word boundary and never leaves trailing punctuation
+ok 84 - truncation cuts on a word boundary and never leaves trailing punctuation
+  ---
+  duration_ms: 0.418201
+  type: 'test'
+  ...
+# Subtest: brackets and arrows mirror for right-to-left display
+ok 85 - brackets and arrows mirror for right-to-left display
+  ---
+  duration_ms: 0.1815
+  type: 'test'
+  ...
+# Subtest: Latin and number runs inside Arabic are wrapped in bidi isolates
+ok 86 - Latin and number runs inside Arabic are wrapped in bidi isolates
+  ---
+  duration_ms: 0.179891
+  type: 'test'
+  ...
+# Subtest: Arabic placeholder text is seeded and shaped like prose
+ok 87 - Arabic placeholder text is seeded and shaped like prose
+  ---
+  duration_ms: 0.440184
+  type: 'test'
+  ...
+# Subtest: counted nouns pick the right Arabic form
+ok 88 - counted nouns pick the right Arabic form
+  ---
+  duration_ms: 0.199182
+  type: 'test'
+  ...
+# Subtest: ordinals spell 1 to 100 in both genders
+ok 89 - ordinals spell 1 to 100 in both genders
+  ---
+  duration_ms: 0.29167
+  type: 'test'
+  ...
+# Subtest: keyboard layout repair goes both ways
+ok 90 - keyboard layout repair goes both ways
+  ---
+  duration_ms: 1.274222
+  type: 'test'
+  ...
+# Subtest: similarity and dedupe group Arabic spellings of the same string
+ok 91 - similarity and dedupe group Arabic spellings of the same string
+  ---
+  duration_ms: 1.637777
+  type: 'test'
+  ...
+# Subtest: stopwords can be detected, removed or listed
+ok 92 - stopwords can be detected, removed or listed
+  ---
+  duration_ms: 7.029051
+  type: 'test'
+  ...
+# Subtest: Arabizi transliteration writes Egyptian chat Latin
+ok 93 - Arabizi transliteration writes Egyptian chat Latin
+  ---
+  duration_ms: 0.227943
+  type: 'test'
+  ...
+1..93
+# tests 93
 # suites 0
-# pass 51
+# pass 93
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1287.188607
+# duration_ms 946.033205

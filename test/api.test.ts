@@ -4,13 +4,31 @@ import { listTools, runTool, runToolOrThrow, toolNames } from "../src/api.js";
 
 test("the library lists the same tools the server advertises", () => {
   const tools = listTools();
-  assert.equal(tools.length, 31);
+  assert.equal(tools.length, 72);
   for (const tool of tools) {
     assert.ok(tool.name.length > 3);
     assert.ok(tool.description.length > 30, `${tool.name} needs a description`);
     assert.equal(tool.inputSchema.type, "object");
   }
   assert.equal(new Set(toolNames()).size, tools.length, "tool names must be unique");
+});
+
+test("every tool has a title, a real description and a coherent schema", () => {
+  for (const tool of listTools()) {
+    assert.ok(tool.title.length > 3, `${tool.name} needs a title`);
+    assert.ok(tool.description.length > 60, `${tool.name} needs a description that says what it does`);
+    const properties = tool.inputSchema.properties ?? {};
+    for (const key of tool.inputSchema.required ?? []) {
+      assert.ok(key in properties, `${tool.name} requires "${key}" but does not declare it`);
+    }
+    for (const [key, property] of Object.entries(properties)) {
+      assert.ok(property.description !== undefined || property.type === "object", `${tool.name}.${key} needs a description`);
+    }
+  }
+  const names = toolNames();
+  for (const expected of ["arabic_wrap", "arabic_kashida", "eg_governorate", "coptic_date", "quiz_grade", "semver_tool", "json_path"]) {
+    assert.ok(names.includes(expected), `missing tool ${expected}`);
+  }
 });
 
 test("runTool returns a typed result without the protocol", () => {

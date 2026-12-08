@@ -1,0 +1,299 @@
+==============================================================================
+arab-dev-mcp  0.2.0  |  MCP over stdio  |  live session 2026-12-08T23:29:22.364Z
+==============================================================================
+
+72 tools advertised by the server:
+
+   1. arabic_slugify         Arabic slug
+   2. arabic_normalize       Normalize Arabic text
+   3. arabic_pdf_clean       Clean PDF-extracted Arabic text
+   4. arabic_digits          Arabic-Indic digit conversion
+   5. arabic_text_stats      Arabic text statistics
+   6. arabic_search_key      Arabic search key
+   7. arabic_sort            Sort Arabic strings
+   8. bidi_inspect           Inspect bidi text
+   9. arabic_pluralize       Arabic counted noun
+  10. arabic_ordinal         Arabic ordinal number
+  11. arabic_keyboard_fix    Fix Arabic keyboard layout
+  12. arabic_dedupe          Group duplicate Arabic strings
+  13. arabic_stopwords       Arabic stopwords
+  14. arabic_to_arabizi      Arabic to Arabizi
+  15. arabic_wrap            Wrap Arabic text
+  16. arabic_kashida         Kashida justification
+  17. arabic_truncate        Truncate Arabic text
+  18. arabic_mirror          Mirror brackets for RTL
+  19. arabic_bidi_isolate    Isolate Latin runs in Arabic text
+  20. arabic_lorem           Arabic placeholder text
+  21. arabic_number_words    Arabic number words (تفقيط)
+  22. eg_phone_parse         Egyptian phone number
+  23. eg_national_id         Egyptian national ID
+  24. egp_format             Format Egyptian pounds
+  25. egp_parse              Parse Egyptian pound amounts
+  26. eg_date_format         Egyptian date format
+  27. hijri_convert          Hijri date conversion
+  28. eg_governorate         Egyptian governorate lookup
+  29. eg_area_code           Egyptian landline area codes
+  30. eg_landline_parse      Parse an Egyptian landline
+  31. egp_breakdown          Egyptian cash breakdown
+  32. eg_vat                 Egyptian VAT
+  33. eg_workdays            Egyptian working days
+  34. eg_national_id_fixture National ID test fixture
+  35. eg_phone_batch         Clean a list of Egyptian numbers
+  36. coptic_date            Coptic calendar dates
+  37. eg_dst                 Egyptian clock offset and DST
+  38. quiz_validate          Validate exam questions
+  39. quiz_parse_text        Parse exam text into questions
+  40. quiz_shuffle           Build an exam variant
+  41. quiz_grade             Grade a submission
+  42. quiz_stats             Question bank health
+  43. quiz_export_markdown   Export a paper as Markdown
+  44. quiz_export_gift       Export Moodle GIFT
+  45. quiz_sample            Sample questions
+  46. eg_grade_scale         Egyptian grade band
+  47. id_generate            Generate IDs
+  48. hash_text              Hash text
+  49. base64_codec           Base64 encode/decode
+  50. json_tool              JSON format/validate
+  51. json_diff              JSON diff
+  52. cron_next_runs         Cron next runs
+  53. regex_test             Test a regex
+  54. text_diff              Line diff
+  55. csv_convert            CSV <-> JSON
+  56. color_convert          Color convert
+  57. duration_convert       Parse durations
+  58. secret_scan            Scan for secrets
+  59. jwt_decode             Decode a JWT
+  60. unix_time              Unix time
+  61. semver_tool            Semantic versions
+  62. dotenv_parse           Parse .env files
+  63. markdown_table         Markdown table
+  64. json_path              JSON path query
+  65. json_flatten           Flatten / unflatten JSON
+  66. url_tool               URL parse, build and edit
+  67. case_convert           Convert identifier case
+  68. bytes_format           Format and parse byte sizes
+  69. tz_convert             Convert between timezones
+  70. template_render        Fill a template
+  71. base_convert           Convert number bases
+  72. token_estimate         Estimate tokens
+
+==============================================================================
+Real calls, real results
+==============================================================================
+
+> arabic_slugify {"text":"مراجعة رياضيات للثانوية العامة - الفصل الأول"}
+  {
+    "slug": "mragaa-ryadyat-llthanwya-alaama-alfsl-alawl",
+    "length": 43,
+    "hasArabic": true
+  }
+
+> eg_phone_parse {"phone":"+20 100 555 1234"}
+  {
+    "valid": true,
+    "input": "+20 100 555 1234",
+    "e164": "+201005551234",
+    "national": "01005551234",
+    "international": "+20 10 0555 1234",
+    "operator": "Vodafone",
+    "countryCode": "EG",
+    "kind": "mobile",
+    "reason": null
+  }
+
+> arabic_number_words {"amount":1235.75,"prefix":true,"suffix":true}
+  {
+    "words": "فقط ألف ومئتان وخمسة وثلاثون جنيهاً وخمسة وسبعون قرشاً لا غير",
+    "amount": 1235.75,
+    "currency": "EGP",
+    "integerWords": "ألف ومئتان وخمسة وثلاثون"
+  }
+
+> egp_format {"amount":12345.6,"digits":"arabic","thousands":"٬","decimalMark":"٫"}
+  {
+    "formatted": "١٢٬٣٤٥٫٦٠ ج.م",
+    "amount": 12345.6
+  }
+
+> hijri_convert {"date":"2026-12-08T12:00:00Z"}
+  {
+    "direction": "g2h",
+    "gregorian": {
+      "iso": "2026-12-08",
+      "formatted": "الثلاثاء، ٨ ديسمبر ٢٠٢٦"
+    },
+    "hijri": {
+      "year": 1448,
+      "month": 6,
+      "day": 28,
+      "monthName": "جمادى الآخرة",
+      "formatted": "٢٨ جمادى الآخرة ١٤٤٨ هـ"
+    }
+  }
+
+> eg_date_format {"date":"2026-12-08T09:00:00Z","withTime":true,"relativeTo":"2026-12-08T12:00:00Z"}
+  {
+    "iso": "2026-12-08T09:00:00.000Z",
+    "formatted": "الثلاثاء، ٨ ديسمبر ٢٠٢٦ في ١١:٠٠ ص",
+    "relative": "من ٣ ساعات",
+    "hijri": {
+      "year": 1448,
+      "month": 6,
+      "day": 28,
+      "monthName": "جمادى الآخرة",
+      "formatted": "٢٨ جمادى الآخرة ١٤٤٨ هـ"
+    }
+  }
+
+> quiz_validate {"questions":[{"type":"mcq","question":"إيه ناتج ٢ + ٢؟","options":["٣","٤","٤"],"answer":3}]}
+  {
+    "valid": false,
+    "errors": [
+      {
+        "path": "$[0].options[2]",
+        "code": "duplicate_option",
+        "message": "duplicate of options[1]"
+      },
+      {
+        "path": "$[0].answer",
+        "code": "answer_out_of_range",
+        "message": "answer index 3 is outside options[0..2]"
+      }
+    ],
+    "warnings": [
+      {
+        "path": "$[0].explanation",
+        "code": "missing_explanation",
+        "message": "students learn from the explanation; add one"
+      },
+      {
+        "path": "$[0].source",
+    ... (11 more lines)
+
+> arabic_pdf_clean {"text":"ده نص متقطع\nفي وسط الجملة.\n14\nعلى فكرة (كده\n"}
+  {
+    "text": "ده نص متقطع في وسط الجملة.\nعلى فكرة (كده",
+    "stats": {
+      "linesIn": 5,
+      "linesOut": 2,
+      "joinedLines": 1,
+      "pageNumbersRemoved": 1,
+      "mirroredBracketsFixed": 0,
+      "controlCharsRemoved": 0
+    }
+  }
+
+> cron_next_runs {"expression":"0 9 * * 0","count":2,"from":"2026-12-08T12:00:00Z"}
+  {
+    "expression": "0 9 * * 0",
+    "timezone": "Africa/Cairo",
+    "runs": [
+      {
+        "iso": "2026-12-13T07:00:00.000Z",
+        "local": "الأحد، ١٣ ديسمبر ٢٠٢٦ في ٩:٠٠ ص"
+      },
+      {
+        "iso": "2026-12-20T07:00:00.000Z",
+        "local": "الأحد، ٢٠ ديسمبر ٢٠٢٦ في ٩:٠٠ ص"
+      }
+    ]
+  }
+
+> secret_scan {"text":"AWS_KEY=AKIAIOSFODNN7EXAMPLE and phone 01012345678"}
+  {
+    "clean": false,
+    "count": 2,
+    "findings": [
+      {
+        "kind": "aws_access_key_id",
+        "index": 8,
+        "preview": "AKIA***LE",
+        "severity": "high"
+      },
+      {
+        "kind": "eg_phone",
+        "index": 39,
+        "preview": "0101***78",
+        "severity": "low"
+      }
+    ]
+  }
+
+> arabic_ordinal {"number":21,"feminine":true}
+  {
+    "number": 21,
+    "word": "الحادية والعشرون",
+    "feminine": true
+  }
+
+> arabic_wrap {"text":"ده نص طويل عايزين نقسمه على أسطر بعرض محدد مع الحفاظ على الكلمات كاملة","width":28}
+  {
+    "lines": [
+      "ده نص طويل عايزين نقسمه على",
+      "أسطر بعرض محدد مع الحفاظ على",
+      "الكلمات كاملة"
+    ],
+    "widths": [
+      27,
+      28,
+      13
+    ],
+    "maxLineWidth": 28,
+    "width": 28
+  }
+
+> eg_governorate {"query":"الإسكندرية"}
+  {
+    "found": true,
+    "matchedBy": "arabic_name",
+    "governorate": {
+      "code": "02",
+      "nameAr": "الإسكندرية",
+      "nameEn": "Alexandria",
+      "capitalAr": "الإسكندرية",
+      "capitalEn": "Alexandria",
+      "region": "Alexandria",
+      "iso": "EG-ALX",
+      "areaCodes": [
+        "3"
+      ]
+    },
+    "candidates": []
+  }
+
+> coptic_date {"action":"to_coptic","date":"2026-01-07"}
+  {
+    "direction": "g2c",
+    "gregorian": {
+      "iso": "2026-01-07"
+    },
+    "coptic": {
+      "year": 1742,
+      "month": 4,
+      "day": 29,
+      "monthAr": "كياهك",
+      "monthEn": "Kiahk",
+      "formatted": "29 كياهك 1742"
+    }
+  }
+
+> eg_vat {"amount":1500,"mode":"add"}
+  {
+    "mode": "add",
+    "rate": 14,
+    "base": 1500,
+    "vat": 210,
+    "total": 1710
+  }
+
+> semver_tool {"action":"satisfies","version":"1.4.2","range":"^1.2.0"}
+  {
+    "satisfies": true,
+    "range": "^1.2.0",
+    "version": "1.4.2",
+    "reason": "matches at least one comparator set"
+  }
+
+==============================================================================
+Done: 72 tools, 16 live calls, no stubs.
+==============================================================================

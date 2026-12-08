@@ -22,6 +22,12 @@ const CALLS = [
   ["arabic_pdf_clean", { text: "ده نص متقطع\nفي وسط الجملة.\n14\nعلى فكرة (كده\n" }],
   ["cron_next_runs", { expression: "0 9 * * 0", count: 2, from: "2026-12-08T12:00:00Z" }],
   ["secret_scan", { text: "AWS_KEY=AKIAIOSFODNN7EXAMPLE and phone 01012345678" }],
+  ["arabic_ordinal", { number: 21, feminine: true }],
+  ["arabic_wrap", { text: "ده نص طويل عايزين نقسمه على أسطر بعرض محدد مع الحفاظ على الكلمات كاملة", width: 28 }],
+  ["eg_governorate", { query: "الإسكندرية" }],
+  ["coptic_date", { action: "to_coptic", date: "2026-01-07" }],
+  ["eg_vat", { amount: 1500, mode: "add" }],
+  ["semver_tool", { action: "satisfies", version: "1.4.2", range: "^1.2.0" }],
 ];
 
 const transport = new StdioClientTransport({ command: process.execPath, args: [serverPath], stderr: "inherit" });

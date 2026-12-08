@@ -11,6 +11,8 @@ import {
   toAsciiDigits,
 } from "../lib/arabic.js";
 import type { NormalizeOptions } from "../lib/arabic.js";
+import { arabicOrdinal, arabicPlural, arabicStopwords, toArabizi } from "../lib/arabic-words.js";
+import { dedupeArabic, fixKeyboardLayout } from "../lib/arabic-keys.js";
 import { boolArg, numArg, optStr, reqStr, strArray, type ToolDef } from "../lib/tools.js";
 
 export const arabicTools: ToolDef[] = [
@@ -200,5 +202,115 @@ export const arabicTools: ToolDef[] = [
       required: ["text"],
     },
     run: (args) => inspectBidi(reqStr(args, "text")),
+  },
+  {
+    name: "arabic_pluralize",
+    title: "Arabic counted noun",
+    description:
+      "Pick the noun form that agrees with a count, the thing translators get wrong: 1 كتاب, 2 كتابان, 3 كتب, 11 كتاباً, and back to the singular at 100. Give the four forms once and the right one comes back with the rule that chose it.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        count: { type: "integer", description: "The count the noun must agree with" },
+        one: { type: "string", description: "Singular form, e.g. كتاب" },
+        two: { type: "string", description: "Dual form, e.g. كتابان" },
+        few: { type: "string", description: "Plural for 3-10, e.g. كتب" },
+        many: { type: "string", description: "Singular accusative for 11-99, e.g. كتاباً" },
+      },
+      required: ["count", "one", "two", "few", "many"],
+    },
+    run: (args) =>
+      arabicPlural(numArg(args, "count", Number.NaN), {
+        one: reqStr(args, "one"),
+        two: reqStr(args, "two"),
+        few: reqStr(args, "few"),
+        many: reqStr(args, "many"),
+      }),
+  },
+  {
+    name: "arabic_ordinal",
+    title: "Arabic ordinal number",
+    description:
+      "Spell an ordinal in Arabic for 1 to 100, with gender: الأول, الثانية, الحادي عشر, الحادي والعشرون, المئة. Useful for lesson numbers, ranks and step lists that are not written as digits.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        number: { type: "integer", description: "Ordinal to spell, 1-100", minimum: 1, maximum: 100 },
+        feminine: { type: "boolean", description: "Use the feminine form (الأولى rather than الأول)", default: false },
+      },
+      required: ["number"],
+    },
+    run: (args) => arabicOrdinal(numArg(args, "number", Number.NaN), { feminine: boolArg(args, "feminine", false) }),
+  },
+  {
+    name: "arabic_keyboard_fix",
+    title: "Fix Arabic keyboard layout",
+    description:
+      "Repair text typed with the wrong keyboard layout: Latin keys that were meant to be Arabic (the classic \"hgl\" instead of السلام) or Arabic letters that were meant to be Latin. Uses the standard Arabic 101 key positions, including b for لا.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string", description: "Text typed in the wrong layout" },
+        direction: { type: "string", enum: ["to_arabic", "to_latin"], description: "Latin keys -> Arabic letters, or Arabic letters -> Latin keys" },
+      },
+      required: ["text", "direction"],
+    },
+    run: (args) => {
+      const direction = reqStr(args, "direction");
+      if (direction !== "to_arabic" && direction !== "to_latin") throw new Error("direction must be to_arabic or to_latin");
+      return fixKeyboardLayout(reqStr(args, "text"), direction);
+    },
+  },
+  {
+    name: "arabic_dedupe",
+    title: "Group duplicate Arabic strings",
+    description:
+      "Group Arabic names, questions or addresses that are the same up to diacritics, alef/ya spelling, punctuation and small typos, using bigram similarity on the folded key. Returns groups with a representative and every member's score.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        items: { type: "array", items: { type: "string" }, description: "Strings to group", minItems: 1, maxItems: 5000 },
+        threshold: { type: "number", description: "Similarity needed to join a group, 0.1-1 (default 0.88)", minimum: 0.1, maximum: 1, default: 0.88 },
+      },
+      required: ["items"],
+    },
+    run: (args) => {
+      const items = strArray(args, "items");
+      if (items.length === 0) throw new Error("items must contain at least one string");
+      return dedupeArabic(items, { threshold: numArg(args, "threshold", 0.88) });
+    },
+  },
+  {
+    name: "arabic_stopwords",
+    title: "Arabic stopwords",
+    description:
+      "Detect, count or remove the common Arabic function words (في، من، على، هذا، كان...) from text or a search query, with a coverage ratio. action \"list\" returns the built-in list.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string", description: "Text to inspect (not needed for action \"list\")", default: "" },
+        action: { type: "string", enum: ["detect", "remove", "list"], description: "detect (default), remove or list", default: "detect" },
+      },
+    },
+    run: (args) => {
+      const action = optStr(args, "action") ?? "detect";
+      if (action !== "detect" && action !== "remove" && action !== "list") throw new Error("action must be detect, remove or list");
+      return arabicStopwords(optStr(args, "text") ?? "", action);
+    },
+  },
+  {
+    name: "arabic_to_arabizi",
+    title: "Arabic to Arabizi",
+    description:
+      "Write Arabic in Egyptian chat Latin (فرانكو): 2 for ق, 3 for ع, 5 for خ, 7 for ح, plus ث/ش/خ digraphs, or plain letters for readers who cannot type digits. Reports any letter it could not map.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        text: { type: "string", description: "Arabic text to convert" },
+        digits: { type: "boolean", description: "Use 2/3/5/7 (default true); false gives plain letters", default: true },
+      },
+      required: ["text"],
+    },
+    run: (args) => toArabizi(reqStr(args, "text"), { digits: boolArg(args, "digits", true) }),
   },
 ];

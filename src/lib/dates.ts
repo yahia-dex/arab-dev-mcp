@@ -27,7 +27,8 @@ function parts(ts: number, timeZone: string, calendar: string): { year: number; 
   return { year, month: Number(out.month), day: Number(out.day) };
 }
 
-function offsetAt(ts: number, timeZone: string): number {
+/** UTC offset in milliseconds for an instant in a timezone. */
+export function offsetAt(ts: number, timeZone: string): number {
   const fmt = new Intl.DateTimeFormat("en-US", {
     timeZone,
     year: "numeric",

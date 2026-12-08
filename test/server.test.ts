@@ -41,6 +41,14 @@ test("a real tool call returns a real result", async () => {
   assert.equal(parsed.operator, "Vodafone");
 });
 
+test("a tool added in 0.2.0 answers over the protocol", async () => {
+  const result = await client.callTool({ name: "arabic_ordinal", arguments: { number: 21, feminine: true } });
+  const text = (result.content as Array<{ type: string; text: string }>)[0].text;
+  const parsed = JSON.parse(text) as { word: string; feminine: boolean };
+  assert.equal(parsed.word, "الحادية والعشرون");
+  assert.equal(parsed.feminine, true);
+});
+
 test("bad arguments are rejected with a clear message", async () => {
   const result = await client.callTool({ name: "arabic_slugify", arguments: {} });
   assert.equal(result.isError, true);
